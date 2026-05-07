@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty | Elegance Redefined</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: linear-gradient(to bottom, #fff0f6, #f8edff, #ffe5ec); color: #333; }
+
+        /* NAVBAR */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 50px; background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .logo { font-size: 28px; font-weight: bold; background: linear-gradient(to right, #c9184a, #9d4edd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .search-container { flex-grow: 0.4; margin: 0 20px; }
+        .search-container input {
+            width: 100%; padding: 12px 20px; border-radius: 25px; border: 1px solid #ddd;
+            outline: none; transition: 0.3s; font-size: 16px;
+        }
+        .search-container input:focus { border-color: #ff4d6d; box-shadow: 0 0 8px rgba(255, 77, 109, 0.2); }
+
+        nav ul { display: flex; gap: 20px; list-style: none; }
+        nav ul li a { text-decoration: none; color: #444; font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: #c9184a; }
+
+        .cart-status { background: linear-gradient(to right, #ff4d6d, #9d4edd); color: white; padding: 8px 15px; border-radius: 30px; font-weight: bold; }
+
+        /* HERO SECTION */
+        .hero { height: 70vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 20px; background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), url('https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=1600') center/cover; }
+        .hero h1 { font-size: 64px; background: linear-gradient(to right, #c9184a, #7b2cbf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 20px; margin: 20px 0; color: #444; max-width: 700px; }
+        .hero button { padding: 15px 40px; border: none; background: linear-gradient(to right, #ff4d6d, #9d4edd); color: white; border-radius: 35px; cursor: pointer; font-size: 18px; transition: 0.4s; }
+
+        /* CATEGORIES SECTION */
+        .categories { padding: 80px 50px; text-align: center; }
+        .section-title { font-size: 40px; margin-bottom: 50px; color: #7b2cbf; }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .cat-card { 
+            background: white; padding: 40px 20px; border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; 
+            text-decoration: none; color: #333; display: block; font-weight: bold;
+            border: 1px solid transparent;
+        }
+        .cat-card:hover { 
+            transform: translateY(-5px); 
+            border-color: #9d4edd; 
+            background: #fffaff;
+            color: #c9184a;
+        }
+
+        /* PRODUCTS SECTION */
+        .products { padding: 80px 50px; background: rgba(255, 255, 255, 0.3); }
+        .product-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        
+        .card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.4s; position: relative; }
+        .card:hover { transform: translateY(-12px); }
+        .card img { width: 100%; height: 300px; object-fit: cover; }
+        
+        .badge { position: absolute; top: 15px; right: 15px; background: #ff4d6d; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        
+        .card-content { padding: 25px; text-align: center; }
+        .price { font-size: 22px; font-weight: bold; color: #c9184a; margin: 10px 0; }
+        .card button { width: 100%; padding: 12px; border: none; background: #9d4edd; color: white; border-radius: 15px; cursor: pointer; font-weight: bold; }
+
+        /* CART SECTION */
+        .cart-section { background: white; margin: 50px auto; padding: 50px; border-radius: 30px; text-align: center; max-width: 800px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        footer { background: #333; color: white; text-align: center; padding: 40px 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Aura Beauty</div>
+    <div class="search-container">
+        <input type="text" id="searchBar" placeholder="Search 'best seller'..." onkeyup="searchProducts()">
+    </div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Shop by Category</a></li>
+        <li><a href="#cart">Cart</a></li>
+    </ul>
+    <div class="cart-status">🛒 <span id="cart-count">0</span> Items</div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Glow With Confidence</h1>
+    <p>Discover luxury beauty products crafted for modern feminine elegance.</p>
+    <button onclick="document.getElementById('categories').scrollIntoView()">Explore Collection</button>
+</section>
+
+<section class="categories" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+        <a href="skincare.html" class="cat-card">
+            <h3>✨ Skincare</h3>
+        </a>
+        <a href="haircare.html" class="cat-card">
+            <h3>💇‍♀️ Haircare</h3>
+        </a>
+        <a href="bodycare.html" class="cat-card">
+            <h3>🛁 Body Care</h3>
+        </a>
+        <a href="makeup.html" class="cat-card">
+            <h3>💄 Makeup</h3>
+        </a>
+    </div>
+</section>
+
+<section class="products" id="products">
+    <h2 class="section-title">Featured Best Sellers</h2>
+    <div class="product-container">
+        
+        <div class="card" data-keywords="luxury lipstick best seller bed seller">
+            <div class="badge">BEST SELLER</div>
+            <img src="https://share.google/7fXyUVbBWoVYBmrCQ" alt="Luxury Lipstick">
+            <div class="card-content">
+                <h3>Luxury Lipstick</h3>
+                <div class="price">₹799</div>
+                <button onclick="addToCart('Luxury Lipstick', 799)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card" data-keywords="glow serum skincare best seller bed seller">
+            <div class="badge">BEST SELLER</div>
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800" alt="Serum">
+            <div class="card-content">
+                <h3>Glow Serum</h3>
+                <div class="price">₹1199</div>
+                <button onclick="addToCart('Glow Serum', 1199)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card" data-keywords="rose blush makeup best seller bed seller">
+            <div class="badge">BEST SELLER</div>
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800" alt="Rose Blush">
+            <div class="card-content">
+                <h3>Rose Blush</h3>
+                <div class="price">₹699</div>
+                <button onclick="addToCart('Rose Blush', 699)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart-section" id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items" style="margin-bottom: 20px;">No items added yet.</div>
+    <div id="total" style="font-size:28px; font-weight:bold; color:#c9184a;">Total: ₹0</div>
+</section>
+
+<footer><p>© 2026 Aura Beauty | Beauty Meets Elegance</p></footer>
+
+<script>
+    let cartCount = 0;
+    let totalValue = 0;
+
+    function addToCart(product, price) {
+        cartCount++;
+        totalValue += price;
+        document.getElementById("cart-count").innerText = cartCount;
+        
+        let cartItems = document.getElementById("cart-items");
+        if(cartCount === 1) cartItems.innerHTML = "";
+        
+        cartItems.innerHTML += `<p>${product} - ₹${price}</p>`;
+        document.getElementById("total").innerText = "Total: ₹" + totalValue;
+        
+        alert(product + " added to cart!");
+    }
+
+    function searchProducts() {
+        let input = document.getElementById('searchBar').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        
+        for (let i = 0; i < cards.length; i++) {
+            let keywords = cards[i].getAttribute('data-keywords').toLowerCase();
+            if (keywords.includes(input)) {
+                cards[i].style.display = "block";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
